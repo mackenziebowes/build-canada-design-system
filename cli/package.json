@@ -1,0 +1,26 @@
+{
+  "name": "bcds",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "cli": "./src/index.ts"
+  },
+  "scripts": {
+    "prebuild": "bun run src/core/helpers/stringifier.ts",
+    "build": "bun build --target=bun --outfile=dist/index.js src/index.ts",
+    "build:exe": "bun build --compile --outfile=dist/bcds src/index.ts",
+    "prepack": "bun run build"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.11.0",
+    "@types/figlet": "^1.7.0",
+    "figlet": "^1.9.4"
+  }
+}
